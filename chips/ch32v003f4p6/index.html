@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CH32V003F4P6 引脚图 · Pinpedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,500;0,700;1,500&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 安静、克制，标签一眼看全，细节悬停再看
+   IDEA: 原厂 pinout 卡的整洁版：芯片居中，功能标签沿引脚排开
+   PICTURE: 小芯片 + 金属引脚 + 一排排彩色标签，悬停展开卡片
+   COLOUR and TYPE: 原图外设配色；Roboto Mono + Noto Sans SC
+   LAYOUT: 引脚图一屏；下面两张表：资源一览、接线指南 */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#101215);--ink:light-dark(#15171a,#e9ebee);--mute:light-dark(#5b6068,#a2a8b0);--line:light-dark(#dde0e5,#2b2f36);--card:light-dark(#fff,#1b1e23);--leg:light-dark(#b9bec5,#8f959c);--wire:light-dark(#b4b9c0,#3d424a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) 16px}
+.back{display:inline-block;color:var(--mute);text-decoration:none;font-size:14px;padding:6px 0;margin-bottom:8px}.back:hover{color:var(--ink)}
+h1{text-align:center;font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:0;font-weight:800}
+h2{font-size:clamp(21px,2.4vw,28px);line-height:1.2;margin:0 0 6px;font-weight:800}
+.lead{color:var(--mute);margin:0 0 16px;max-width:70ch}
+section{margin-top:clamp(40px,6vw,72px)}
+.t{--f:#fff;--s:#000;display:inline-flex;align-items:center;justify-content:center;font:700 11px/1 "Roboto Mono",monospace;color:#111;height:20px;padding:0 5px;min-width:40px;background:var(--f);border:1.5px solid var(--s);border-radius:3px;transform:skewX(-12deg);white-space:nowrap}
+.t>span{transform:skewX(12deg)}
+.t.alt{border-style:dashed;font-weight:500;font-style:italic}
+.gp{--f:#7d7d7d;--s:#000;color:#fff!important}.vss{--f:#000;--s:#000;color:#fff!important}.vdd{--f:#ff2020;--s:#ff2020}.swd{--f:#FFE97C;--s:#ff0000}
+.uart{--f:#FFA3E5;--s:#CC0092}.i2c{--f:#88EBF7;--s:#00B8CC}.spi{--f:#8CEEBA;--s:#00CC5F}.adc{--f:#A2CEFF;--s:#0060CD}
+.sys{--f:#FFE97C;--s:#CCAA00}.tim1{--f:#99FFE9;--s:#00CCA0}.tim2{--f:#DAFFB3;--s:#69CC00}.opa{--f:#E399FF;--s:#9600CC}
+/* stage */
+.stage{--cw:150px;--row:38px;--top:16px;--chipH:calc(var(--top)*2 + var(--row)*10);position:relative;height:var(--chipH);margin:24px auto 0}
+.ic{position:absolute;left:50%;top:var(--top);width:var(--cw);height:calc(var(--row)*10);transform:translateX(-50%);background:linear-gradient(160deg,#3a3e44,#2a2d31 55%,#1d1f22);border-radius:7px;box-shadow:0 16px 36px -14px rgba(0,0,0,.55);color:#d9dce0;display:grid;place-items:center;text-align:center}
+.ic b{display:block;font:700 15px/1.2 "Roboto Mono",monospace}
+.ic small{display:block;font:500 10px/1.6 "Roboto Mono",monospace;opacity:.65}
+.ic .dot{position:absolute;left:12px;top:10px;width:11px;height:11px;border-radius:50%;background:#16181b;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.ic .num{position:absolute;font:700 10px "Roboto Mono",monospace;opacity:.5;transform:translateY(-50%)}
+.pin{position:absolute;top:calc(var(--top) + var(--row)*var(--i) + 4px);height:calc(var(--row) - 8px);display:flex;align-items:center;gap:5px;background:none;border:0;padding:0 8px 0 0;cursor:pointer;color:inherit;border-radius:6px;transition:background .12s}
+.pin.L{right:calc(50% + var(--cw)/2);flex-direction:row-reverse;padding:0 0 0 8px}
+.pin.R{left:calc(50% + var(--cw)/2)}
+.leg{width:20px;height:10px;flex:none;background:linear-gradient(var(--leg),#e9ecef 45%,var(--leg));border:1px solid rgba(0,0,0,.35)}
+.pin>.t{min-width:46px;height:22px;font-size:12px;margin-right:6px}
+.pin.L>.t{margin:0 0 0 6px}
+.fns{display:flex;gap:4px;align-items:center}
+.L .fns{flex-direction:row-reverse}
+.pin:hover,.pin.on{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pin:hover .leg,.pin.on .leg{background:linear-gradient(#ffd54a,#fff3b0 45%,#e7b400)}
+.pin:focus-visible{outline:2px solid #d1001f;outline-offset:2px}
+.pop{position:absolute;width:400px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 24px 60px -18px rgba(0,0,0,.5);z-index:5;opacity:0;pointer-events:none;transition:opacity .12s}
+.pop.show{opacity:1}
+.pop.L{left:calc(50% + var(--cw)/2 + 24px)}.pop.R{right:calc(50% + var(--cw)/2 + 24px)}
+.pop h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:10px}
+.pop h3 .t{height:24px;font-size:13px;min-width:48px}
+.meta{color:var(--mute);font-size:13px;margin:0 0 6px}
+.pop ul{list-style:none;margin:0;padding:0}
+.pop li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.pop li.hl{background:color-mix(in srgb,#ffd54a 22%,transparent);border-radius:6px}
+.pop li .t{min-width:54px;margin-top:1px}
+.pop li b{font-weight:600}.pop li small{display:block;color:var(--mute);font-size:13px;margin-top:1px}
+.pop li i,.tagi{font-style:normal;font-size:11px;padding:1px 6px;border-radius:4px;margin-left:6px;background:var(--line);color:var(--mute);vertical-align:1px;white-space:nowrap}
+.pop p{margin:0;font-size:14px}
+.note{margin:8px 0 0;padding:7px 10px;border-radius:6px;background:color-mix(in srgb,#d1001f 9%,transparent);font-size:13px}
+.key{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px auto 0;max-width:960px;font-size:13px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key b{width:13px;height:13px;border-radius:3px;background:var(--f);border:2px solid var(--s)}
+.key .dash{background:transparent;border:2px dashed var(--mute)}
+/* tables */
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{color:var(--mute);font-weight:600;font-size:13px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+td:first-child{font-weight:600;white-space:nowrap}
+td .t{margin:0 4px 4px 0}
+td small{color:var(--mute);font-size:13px}
+.grp td{background:color-mix(in srgb,var(--ink) 3%,transparent);font-weight:700;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){
+ .fns{display:none}
+ .stage{--cw:150px;height:auto;padding-top:var(--chipH)}
+ .pop{position:static;width:auto;max-width:520px;margin:12px auto 0;opacity:1;pointer-events:auto}
+}
+@media(max-width:560px){.stage{--cw:104px;--row:36px}.ic small{display:none}.ic b{font-size:12px}
+ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 14px}.stack td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.pop,.pin{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../../">← Pinpedia · 全部芯片</a>
+  <h1>CH32V003F4P6 引脚图</h1>
+  <div class="stage" id="stage"></div>
+  <div class="key" id="key"></div>
+
+  <section>
+    <h2>芯片资源一览</h2>
+    <p class="lead">先知道芯片里有什么，再看每个外设走哪几个脚。</p>
+    <div class="tbl"><table class="stack"><thead><tr><th>模块</th><th>规格</th><th>对应引脚（默认位置）</th></tr></thead><tbody id="res"></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>接线指南</h2>
+    <p class="lead">从能跑起来的最小系统开始，再按需要接外设。没写到的引脚都可以当普通 IO 用。</p>
+    <div class="tbl"><table class="stack"><thead><tr><th>用途</th><th>引脚</th><th>怎么接</th></tr></thead><tbody id="wire"></tbody></table></div>
+  </section>
+</main>
+<script>
+{
+const P=[
+[1,'PD4',0,[['A7','adc'],['C1ETR','tim2'],['OPA','opa',1],['C4ETR','tim1',1],['UCK','uart',1]]],
+[2,'PD5',0,[['A5','adc'],['CH4','tim2',1],['UTX','uart'],['URX','uart',1]]],
+[3,'PD6',0,[['A6','adc'],['CH3','tim2',1],['URX','uart'],['UTX','uart',1]]],
+[4,'PD7',0,[['NRST','sys'],['CH4','tim2'],['CK','uart',1],['OPP1','opa']]],
+[5,'PA1',0,[['A1','adc'],['OSCI','sys'],['CH2','tim1'],['OPN0','opa']]],
+[6,'PA2',0,[['A0','adc'],['OSCO','sys'],['CH2N','tim1'],['OPP0','opa'],['AETR2','adc']]],
+[7,'VSS',0,[]],
+[8,'PD0',0,[['CH1N','tim1'],['TXD','uart',1],['OPN1','opa'],['SDA','i2c',1]]],
+[9,'VDD',0,[]],
+[10,'PC0',0,[['CH3','tim2'],['CH3','tim1',1],['NSS','spi',1],['TX','uart',1]]],
+[11,'PC1',1,[['SDA','i2c'],['BKIN','tim1',1],['NSS','spi'],['RX','uart',1],['CH1/4','tim2',1],['ETR','tim2',1]]],
+[12,'PC2',1,[['SCL','i2c'],['BKIN','tim1'],['AETR','adc',1],['RTS','uart'],['CH2','tim2',1],['ETR','tim1',1]]],
+[13,'PC3',0,[['CH3','tim1',1],['CH1N','tim1',1],['CTS','uart',1]]],
+[14,'PC4',0,[['A2','adc'],['CH4','tim1'],['MCO','sys'],['CH1CH2N','tim1',1]]],
+[15,'PC5',1,[['SCK','spi'],['T1ETR','tim1'],['CH3','tim1',1],['SCL','i2c',1],['UCK','uart',1]]],
+[16,'PC6',1,[['MOSI','spi'],['C1C3N','tim1',1],['SDA','i2c',1],['UCTS','uart',1]]],
+[17,'PC7',0,[['MISO','spi'],['CH2','tim1',1],['URTS','uart',1],['CH2','tim2',1]]],
+[18,'PD1',0,[['AETR2','adc'],['CH3N','tim1'],['SWIO','swd'],['SCL','i2c',1],['URX','uart',1]]],
+[19,'PD2',0,[['A3','adc'],['CH1','tim1'],['CH3','tim2',1],['CH2N','tim1',1]]],
+[20,'PD3',0,[['A4','adc'],['CH2','tim2'],['CH4','tim1',1],['AETR','adc',1]]]];
+function explain(n,c){
+  if(/^A\d$/.test(n))return['ADC 模拟输入 · 通道 '+n.slice(1),'把 0~VDD 的电压转换成 10 位数字（0–1023）。常用来读电位器、电池电压、光敏/温度等模拟传感器。'];
+  if(c==='tim1'||c==='tim2'){const T=c==='tim1'?'TIM1 高级定时器':'TIM2 通用定时器';let m;
+    if(n==='BKIN')return[T+' · 刹车输入 BKIN','该脚电平一触发，定时器立即关闭所有 PWM 输出。用于电机/电源驱动的过流、急停保护。'];
+    if(/ETR$/.test(n)&&!/^C\d/.test(n))return[T+' · 外部触发 ETR','让定时器对外部脉冲计数，或由外部信号触发/复位定时器，例如数编码器、测外部频率。'];
+    if(m=n.match(/^C(\d)ETR$/))return[T+' · 通道 '+m[1]+' / ETR','既可作通道 '+m[1]+'（输出 PWM 或输入捕获），也可作外部触发输入 ETR，二选一。'];
+    if(n==='CH1/4')return[T+' · 通道 1 或 4','取决于所选的重映射方案：一种方案下是 CH1(ETR)，另一种方案下是 CH4。'];
+    if(n==='CH1CH2N')return[T+' · CH1 或 CH2N','取决于重映射方案：作为通道 1，或通道 2 的互补输出。'];
+    if(n==='C1C3N')return[T+' · CH1 或 CH3N','取决于重映射方案：作为通道 1，或通道 3 的互补输出。'];
+    if(m=n.match(/^CH(\d)N$/))return[T+' · 通道 '+m[1]+' 互补输出','输出与 CH'+m[1]+' 相反的 PWM，可插入死区时间，成对驱动半桥 / H 桥的上下管（电机、逆变）。'];
+    if(m=n.match(/^CH(\d)$/))return[T+' · 通道 '+m[1],'输出 PWM：LED 调光、舵机、电机调速、蜂鸣器；或做输入捕获：测量频率、脉宽、红外解码。'];}
+  const D={
+    UTX:['USART1 · 发送 TX','串口发出数据，接对方（如 USB 转串口模块）的 RX。最常用的调试打印口。'],
+    TX:['USART1 · 发送 TX','串口发送脚的另一个可选位置。'],TXD:['USART1 · 发送 TX','串口发送脚的另一个可选位置。'],
+    URX:['USART1 · 接收 RX','串口接收数据，接对方的 TX。'],RX:['USART1 · 接收 RX','串口接收脚的另一个可选位置。'],
+    UCK:['USART1 · 同步时钟 CK','USART 工作在同步模式时输出时钟。普通异步串口（printf 调试）用不到。'],CK:['USART1 · 同步时钟 CK','同步模式时钟输出的另一个可选位置。'],
+    RTS:['USART1 · RTS 硬件流控','“请求发送”：告诉对方“我准备好接收了”。高速串口防丢数据用，一般项目不接。'],URTS:['USART1 · RTS 硬件流控','RTS 的另一个可选位置。'],
+    CTS:['USART1 · CTS 硬件流控','“允许发送”：对方拉低后本机才发数据。一般项目不接。'],UCTS:['USART1 · CTS 硬件流控','CTS 的另一个可选位置。'],
+    SDA:['I2C · 数据线 SDA','两线总线的数据线，可挂 OLED 屏、温湿度传感器、EEPROM 等多个器件。需接上拉电阻（常用 4.7kΩ）。'],
+    SCL:['I2C · 时钟线 SCL','两线总线的时钟线，由主机产生。同样需要上拉电阻。'],
+    NSS:['SPI · 片选 NSS','选中某个 SPI 从机（低电平有效）。多个从机时通常改用普通 IO 做片选。'],
+    SCK:['SPI · 时钟 SCK','SPI 主机输出的时钟，用来驱动 TFT 屏、Flash、SD 卡等高速外设。'],
+    MOSI:['SPI · MOSI 主出从入','主机发送、从机接收的数据线。'],MISO:['SPI · MISO 主入从出','从机发送、主机接收的数据线。只写不读的器件（如部分屏幕）可以不接。'],
+    AETR:['ADC · 规则组外部触发','用外部信号的边沿启动一次 ADC 转换，实现与外部事件同步的精确采样。'],
+    AETR2:['ADC · 注入组外部触发','用外部信号启动 ADC 注入组转换（可打断规则组、优先采样）。'],
+    NRST:['系统 · 外部复位 NRST','拉低即复位芯片，常接 10kΩ 上拉 + 按键到地。可通过选项字节改成普通 IO（PD7）。'],
+    OSCI:['系统 · 外部晶振输入','接外部晶振（4–25MHz）的一端，配合 OSCO 使用。芯片有内部 24MHz 振荡器，不接晶振时这里就是普通 IO。'],
+    OSCO:['系统 · 外部晶振输出','接外部晶振的另一端。不用晶振时就是普通 IO。'],
+    MCO:['系统 · 时钟输出 MCO','把内部系统时钟或振荡器时钟从这里输出，用于示波器测频或给其他芯片提供时钟。'],
+    SWIO:['调试 · 单线下载/调试 SWIO','烧录程序和在线调试唯一需要的数据线，接 WCH-LinkE 的 SWDIO（再加 GND、VDD）。'],
+    OPA:['运放 · 输出 OPO','内置运算放大器的输出端，可用于放大小信号（如电流采样），输出也可直接送进 ADC。'],
+    OPP0:['运放 · 同相输入 + (P0)','运放正输入端的第一个可选引脚，与 OPP1 二选一。'],OPP1:['运放 · 同相输入 + (P1)','运放正输入端的第二个可选引脚，与 OPP0 二选一。'],
+    OPN0:['运放 · 反相输入 − (N0)','运放负输入端的第一个可选引脚，与 OPN1 二选一。'],OPN1:['运放 · 反相输入 − (N1)','运放负输入端的第二个可选引脚，与 OPN0 二选一。']};
+  return D[n]||[n,''];
+}
+const cls=p=>p[1]==='VSS'?'vss':p[1]==='VDD'?'vdd':'gp';
+const T=(n,c,alt,f)=>`<span class="t ${c}${alt?' alt':''}"${f!=null?` data-f="${f}"`:''}><span>${n}</span></span>`;
+const pinT=p=>T(p[1],cls(p),p[2]);
+const st=document.getElementById('stage');
+let h='<div class="ic"><span class="dot"></span><div><b>CH32V003</b><small>F4P6 · TSSOP-20</small></div>';
+P.forEach((p,i)=>{const L=i<10,r=L?i:19-i;h+=`<span class="num" style="${L?'left:6px':'right:6px'};top:${(r+.5)*10}%">${p[0]}</span>`});
+h+='</div>';
+P.forEach((p,i)=>{const L=i<10,r=L?i:19-i;
+  h+=`<button class="pin ${L?'L':'R'}" style="--i:${r}" data-i="${i}" aria-label="第 ${p[0]} 脚 ${p[1]}"><span class="leg"></span>${pinT(p)}<span class="fns">${p[3].map((f,j)=>T(f[0],f[1],f[2],j)).join('')}</span></button>`});
+h+='<div class="pop" id="pop" aria-live="polite"></div>';
+st.innerHTML=h;
+const pop=document.getElementById('pop');
+function card(p,hl){
+  let s=`<h3>${pinT(p)}第 ${p[0]} 脚</h3>`;
+  if(p[1]==='VSS')return s+'<p class="meta">电源地</p><p>接 GND（0V）。所有外设、下载器都要与它共地。</p>';
+  if(p[1]==='VDD')return s+'<p class="meta">电源正极</p><p>供电 2.8–5.5V，3.3V 或 5V 都可以直接用。靠近引脚放一个 0.1µF 去耦电容到 VSS。</p>';
+  s+=`<p class="meta">普通 IO：GPIO${p[1][1]} 第 ${p[1][2]} 号，可作数字输入/输出、外部中断。还可复用为：</p>`;
+  s+='<ul>'+p[3].map((f,j)=>{const[a,b]=explain(f[0],f[1]);return `<li${j===hl?' class="hl"':''}>${T(f[0],f[1],f[2])}<div><b>${a}</b>${f[2]?'<i>需重映射</i>':''}<small>${b}</small></div></li>`}).join('')+'</ul>';
+  const n=[];
+  if(p[2])n.push('<b>5V 容忍：</b>芯片用 3.3V 供电时，这个脚也能直接接 5V 信号。');
+  if(p[1]==='PD1')n.push('<b>注意：</b>这是下载调试脚，画板时务必引出，否则无法烧录。');
+  if(p[1]==='PD7')n.push('<b>注意：</b>默认是复位脚，要当 IO 用需先改选项字节。');
+  return s+n.map(x=>`<p class="note">${x}</p>`).join('');
+}
+const wide=()=>matchMedia('(min-width:1001px)').matches;
+let tmr,cur=-1;
+function show(i,hl){clearTimeout(tmr);cur=i;const p=P[i];
+  st.querySelectorAll('.pin').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  pop.innerHTML=card(p,hl);pop.className='pop show '+(i<10?'L':'R');
+  if(wide()){const b=st.querySelector(`.pin[data-i="${i}"]`),y=b.offsetTop+b.offsetHeight/2,H=pop.offsetHeight;
+    pop.style.top=Math.max(-40,Math.min(st.offsetHeight-H+60,y-H/2))+'px'}else pop.style.top='';}
+function hide(){if(!wide())return;tmr=setTimeout(()=>{pop.className='pop';cur=-1;st.querySelectorAll('.pin.on').forEach(b=>b.classList.remove('on'))},120)}
+st.addEventListener('mouseover',e=>{const b=e.target.closest('.pin');if(!b)return;const f=e.target.closest('[data-f]');show(+b.dataset.i,f?+f.dataset.f:-1)});
+st.addEventListener('mouseout',e=>{if(e.target.closest('.pin')&&!e.relatedTarget?.closest?.('.pin'))hide()});
+st.addEventListener('focusin',e=>{const b=e.target.closest('.pin');if(b)show(+b.dataset.i,-1)});
+st.addEventListener('focusout',hide);
+st.addEventListener('click',e=>{const b=e.target.closest('.pin');if(b)show(+b.dataset.i,-1)});
+if(!wide())show(0,-1);
+matchMedia('(min-width:1001px)').addEventListener('change',()=>{if(wide()){pop.className='pop'}else show(cur<0?0:cur,-1)});
+
+document.getElementById('key').innerHTML=[['uart','串口'],['i2c','I2C'],['spi','SPI'],['adc','ADC'],['tim1','TIM1'],['tim2','TIM2'],['opa','运放'],['sys','系统'],['gp','引脚名']]
+  .map(([c,n])=>`<span><b class="${c}"></b>${n}</span>`).join('')+'<span><b class="dash"></b>虚线功能 = 需重映射；虚线引脚名 = 5V 容忍</span><span>● = 1 脚</span>';
+
+// 资源表
+const R=[
+ ['内核','青稞 RISC-V2A，最高 48MHz；内部 24MHz RC 振荡器，可外接 4–25MHz 晶振','—'],
+ ['存储','16KB Flash，2KB SRAM','—'],
+ ['GPIO','18 个：PA1–PA2、PC0–PC7、PD0–PD7，均可作外部中断',''],
+ ['USART1','1 路，支持异步/同步、硬件流控',T('UTX','uart')+'PD5 '+T('URX','uart')+'PD6'],
+ ['I2C','1 路，最高 400kHz',T('SDA','i2c')+'PC1 '+T('SCL','i2c')+'PC2'],
+ ['SPI','1 路，主/从模式',T('SCK','spi')+'PC5 '+T('MOSI','spi')+'PC6 '+T('MISO','spi')+'PC7 '+T('NSS','spi')+'PC1'],
+ ['ADC','10 位，8 个外部通道 A0–A7，可外部触发',T('A0','adc')+'PA2 '+T('A1','adc')+'PA1 '+T('A2','adc')+'PC4 '+T('A3','adc')+'PD2 '+T('A4','adc')+'PD3 '+T('A5','adc')+'PD5 '+T('A6','adc')+'PD6 '+T('A7','adc')+'PD4'],
+ ['TIM1','16 位高级定时器：4 通道 + 3 路互补输出 + 刹车，适合电机/电源',T('CH1','tim1')+'PD2 '+T('CH2','tim1')+'PA1 '+T('CH4','tim1')+'PC4 '+T('CH1N','tim1')+'PD0 '+T('CH2N','tim1')+'PA2 '+T('CH3N','tim1')+'PD1'],
+ ['TIM2','16 位通用定时器：4 通道 PWM / 输入捕获',T('C1ETR','tim2')+'PD4 '+T('CH2','tim2')+'PD3 '+T('CH3','tim2')+'PC0 '+T('CH4','tim2')+'PD7'],
+ ['运放 OPA','1 个，正/负输入各有两个可选脚',T('OPP0','opa')+'PA2 '+T('OPN0','opa')+'PA1 '+T('OPP1','opa')+'PD7 '+T('OPN1','opa')+'PD0 '+T('OPA','opa',1)+'PD4'],
+ ['调试','单线 SWD（SDI），WCH-LinkE 下载调试',T('SWIO','swd')+'PD1'],
+ ['电源','2.8–5.5V，PC1/PC2/PC5/PC6 在 3.3V 供电时 5V 容忍',T('VDD','vdd')+'9 脚 '+T('VSS','vss')+'7 脚'],
+];
+document.getElementById('res').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]||'<small>见上图</small>'}</td></tr>`).join('');
+
+// 接线表
+const W=[
+ ['g','① 最小系统（必接）'],
+ ['供电',T('VDD','vdd')+'9 脚','接 3.3V 或 5V。紧贴 9 脚放 <b>0.1µF</b> 到 GND，电源入口再加 <b>10µF</b>。'],
+ ['地',T('VSS','vss')+'7 脚','接 GND。下载器、串口模块等所有外部设备必须与它共地。'],
+ ['下载 / 调试',T('SWIO','swd')+'PD1 · 18 脚','接 WCH-LinkE 的 <b>SWDIO</b>，再接 GND 和 3V3 共三根线。可加 1kΩ 串联电阻。<small>不要把 PD1 当普通 IO 占用。</small>'],
+ ['复位（可选）',T('NRST','sys')+'PD7 · 4 脚','<b>10kΩ</b> 上拉到 VDD + 按键到 GND（可并 0.1µF 去抖）。不需要复位键可悬空；改选项字节后可当 IO。'],
+ ['晶振（可选）',T('OSCI','sys')+'PA1 '+T('OSCO','sys')+'PA2','一般不用：内部 24MHz 已够用。需要精准时钟时接 4–25MHz 晶振，两端各 <b>20pF</b> 到 GND。'],
+ ['g','② 常用外设'],
+ ['串口打印',T('UTX','uart')+'PD5 '+T('URX','uart')+'PD6','PD5(TX) → USB 转串口模块的 <b>RX</b>；PD6(RX) ← 模块的 <b>TX</b>；GND 相连。常用 115200 波特率。'],
+ ['I2C 器件',T('SDA','i2c')+'PC1 '+T('SCL','i2c')+'PC2','接 OLED、传感器的 SDA/SCL，两根线各 <b>4.7kΩ</b> 上拉到 VDD（很多模块已自带）。可接 5V 器件（5V 容忍脚）。'],
+ ['SPI 器件',T('SCK','spi')+'PC5 '+T('MOSI','spi')+'PC6 '+T('MISO','spi')+'PC7','SCK/MOSI/MISO 对应接；片选建议用任一空闲 GPIO（默认 NSS 在 PC1，和 I2C 的 SDA 冲突）。'],
+ ['模拟输入',T('A0','adc')+'… '+T('A7','adc'),'信号范围 0~VDD。分压测电池时加 RC 滤波（如 1kΩ + 0.1µF）。电位器：两端接 VDD/GND，中间脚接 ADC。'],
+ ['PWM / LED',T('CH1','tim1')+'PD2 '+T('CH2','tim2')+'PD3 …','LED 串 <b>330Ω–1kΩ</b> 电阻；单个 IO 电流约 8mA 以内为宜，电机、继电器请用 MOS 管或驱动芯片。'],
+ ['按键输入','任意 GPIO','按键一端接 IO、一端接 GND，软件开启内部上拉即可，无需外部电阻。'],
+ ['g','③ 注意事项'],
+ ['重映射','虚线标签','虚线功能要先开启 AFIO 时钟并调用 <code>GPIO_PinRemapConfig</code> 才会生效；同一外设的所有信号一起换位置。'],
+ ['5V 信号','PC1 PC2 PC5 PC6','只有这 4 个脚在 3.3V 供电时可直接接 5V；其他脚接 5V 信号要分压或电平转换。'],
+ ['引脚复用冲突','—','一个脚同一时间只能用一个功能。例：用了 I2C（PC1/PC2）就不能同时用默认 SPI 片选 PC1。'],
+];
+document.getElementById('wire').innerHTML=W.map(r=>r[0]==='g'?`<tr class="grp"><td colspan="3">${r[1]}</td></tr>`:`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
