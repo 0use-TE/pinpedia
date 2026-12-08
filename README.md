@@ -2,7 +2,7 @@
 
 单片机引脚百科：交互式 MCU 引脚图，讲清楚每个引脚能干什么、每个标签代表什么，以及怎么接线。
 
-在线访问：https://0use-te.github.io/pinpedia/
+在线访问：https://0use.net/pinpedia/
 
 ## 已收录
 
